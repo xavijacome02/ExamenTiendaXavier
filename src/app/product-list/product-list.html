@@ -1,0 +1,42 @@
+<h2 style="margin:1rem 0; font-size:1.2rem; color:#333; text-align:center;">
+  Productos por sucursal
+</h2>
+
+<div style="overflow:auto; border:1px solid #ddd; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+  <table style="width:100%; border-collapse:collapse; font-size:0.95rem; color:#444;">
+    <thead style="background:#f4f4f4;">
+      <tr>
+        <th style="padding:.75rem; text-align:left; border-bottom:2px solid #ddd; min-width:50px;">Id</th>
+        <th style="padding:.75rem; text-align:left; border-bottom:2px solid #ddd; min-width:220px;">Producto</th>
+        <th style="padding:.75rem; text-align:left; border-bottom:2px solid #ddd;">Categoria</th>
+        @for (s of sucursales; track s.id) {
+          <th style="padding:.75rem; text-align:center; border-bottom:2px solid #ddd; min-width:220px;">Sucursal {{ s.nombre }}</th>
+        }
+        <th style="padding:.75rem; text-align:right; border-bottom:2px solid #ddd;">Total</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (p of productos(); track p.id) {
+      <tr style="border-bottom:1px solid #eee;">
+        <td style="padding:.6rem; text-align:center;">{{ p.id }}</td>
+        <td style="padding:.6rem;">{{ p.nombre }}</td>
+        <td style="padding:.6rem;">{{ p.categoria.description }}</td>
+        @for (s of sucursales; track s.id) {
+          <td style="padding:.6rem; text-align:right;">{{ qty(p.id,s.id) }}</td>
+        }
+        <td style="padding:.6rem; text-align:right; font-weight:bold;">{{ totalProducto(p.id) }}</td>
+      </tr>
+      }
+    </tbody>
+
+    <tfoot style="background:#fafafa; font-weight:bold;">
+      <tr>
+        <td [attr.colspan]="2 + sucursales.length" style="padding:.75rem; text-align:right; border-top:2px solid #ddd;">
+          TOTAL GENERAL
+        </td>
+        <td style="padding:.75rem; text-align:right; border-top:2px solid #ddd;">{{ totalGeneral() }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
